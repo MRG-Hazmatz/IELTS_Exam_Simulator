@@ -1,25 +1,33 @@
-# IELTS Examination Hall — Academic
+# Examination Hall — IELTS Academic
 
-Private, personal-use IELTS Academic computer examination simulator.
+A local personal practice simulator for Hrithik. It is not affiliated with IELTS, IDP, the British Council or Cambridge. This package uses section copies of the supplied PDFs. Keep it private; do not redistribute or upload the question papers or keys to a public repository.
 
-**Status:** Repository initialized; the full application package has been prepared but has not yet been transferred to this repository. A live website has not yet been deployed.
+## Start on Windows
+1. Extract the entire ZIP into a folder (do not launch from inside the ZIP).
+2. Install Python 3 from https://www.python.org/downloads/ if it is not already installed. Enable Add Python to PATH, or use the Windows Python launcher.
+3. Double-click `start.bat`. Keep its terminal window open. Open `http://127.0.0.1:8765/` in Chrome or Edge if the browser does not open automatically.
+4. Choose a paper and mode. Reading or Writing requires no further material. Listening requires the corresponding original audio recording.
 
-## Features
-- 20 Cambridge source entries (19 complete written papers and one partial source) from Academic 14–16 and the Official Cambridge Guide.
-- 30 recombined written-paper configurations; repeated source material, not new unseen papers.
-- Timed Listening, Reading and Writing with autosave, question flags, automatic submission and a browser-local performance register.
-- Automatic Listening and Reading scoring for Cambridge 14–16; manual/imported keys for the Guide.
-- Ten original Speaking sets with browser voice prompts, microphone recording, optional transcription and AI feedback.
-- Optional OpenAI integration, with credentials supplied server-side. No API key belongs in this repository.
-- Password-protected Docker cloud edition for private HTTPS hosting.
+On macOS/Linux: run `python3 server.py` inside the extracted folder. No external Python packages or npm dependencies are required. Your local server binds only to 127.0.0.1. Keep the same browser profile and port to retain results. Export the register periodically; browser data can be cleared. The source PDFs are locally accessible to the candidate; this is a self-administered exam, not a secure proctoring environment.
 
-## Getting started
-Transfer the extracted private cloud deployment package into the root of this repository. See [deployment instructions](DEPLOY.md). Once deployed, add the verified HTTPS address to the repository's About > Website field.
+## Library and rules
+- 20 Cambridge source entries: four papers each from Academic 14, 15 and 16; eight Academic tests from the Official Cambridge Guide. Nineteen have complete written sections; Guide Test 6's supplied scan skips four pages, including Reading Passage 2 (Q14–26). Reading/full written mode for that source is disabled. Its other sections remain available. Guide Test 1 contains printed study tips.
+- 30 additional fixed recombinations of whole Listening, Reading and Writing sections, with their original numbering, diagrams and matching keys preserved. Mixed configurations avoid the incomplete Reading section. These are repeated source material, not 30 new independently validated papers. Surprise Me chooses a random paper, preferring unused complete authentic sources. Existing exposure outside this app is not known.
+- 50 library entries: 49 complete written configurations and one partial source. No original full-length question papers have been generated. Ten original topic-based Speaking sets are included; they are distinct from Cambridge prompts. The full written exam advances through L/R/W, and Speaking is linked from the results page or imported from your separate Speaking Laboratory.
+- For Listening, select the correct whole audio file or exactly four individual part files. Name the parts in numeric order; the player sorts by filename. The audio is not supplied in the uploaded PDFs. No synthetic listening recording substitutes for the authentic track. Use official resource bank/purchased audio. The timer uses the recording duration plus two minutes of review, and starts the review period when playback ends. If autoplay is blocked, click the play button. Reloading mid-listening is flagged as interrupted. Do not replay or use audio with extra paper-based transfer instructions if possible.
+- Reading and Writing are 60 minutes each, with automatic submission when time expires. Answer fields have spellcheck/autocorrection disabled. Writing Task 1 and 2 share the timer and have word counts. Passage and question PDF pages are shown alongside the answer area; native browser PDF viewers vary in layout and search. There is no in-passage highlighting feature for scanned pages. No external dictionary or other aid.
+- The twelve tests from Academic 14–16 have machine-readable keys, with common listed alternatives and unordered answer groups. Keys were transcribed from the supplied documents; verify disputed results against the original printed keys. Exact case-insensitive matching does not automatically accept every valid punctuation, number or spelling variation. Guide keys are provided as PDF images for self-marking or verified key entry after submission; some pages include neighbouring tests, so avoid reading future answers. Scores and raw-to-band conversions are estimates. Writing can be assessed manually or via optional AI. Task 2 counts twice.
 
-For local use, run `start.bat` on Windows with Python 3 installed, then open http://127.0.0.1:8765/.
+## Voice Speaking and optional API
+The speaking module uses browser speech synthesis and a microphone, with preset prompts, one-minute Part 2 preparation and two-minute response timing, plus timed Part 1/3 questions. It records each response and offers replay/download. Browser recognition, where supported, may process audio remotely; it is not guaranteed to capture all fillers, mistakes or exact wording. Do not grammar-correct the assessment transcript. Save the original recording before leaving the review. Recording audio remains in session memory; transcripts and feedback are saved in browser storage only when requested. It is not a fully adaptive conversational examiner.
 
-## Limitations
-The Cambridge audio recordings must be supplied separately. The Official Guide Test 6 scan has missing Reading pages. AI feedback is unofficial; pronunciation is not scored from text. Browser end-to-end, microphone and live API tests still require verification.
+Optional OpenAI integration: copy `.env.example` to `.env`, insert your own OpenAI API key privately in the `OPENAI_API_KEY` line, and restart the server. Never post the key into the chat or a Git repository. A separate API account and usage charges may apply. Models are configurable. Explicitly select Transcribe via API to submit a recording; select AI feedback to submit transcripts or essays. For Writing, paste the exact task prompts including the Task 1 chart/process data. Text-based Speaking feedback intentionally does not estimate pronunciation or an overall Speaking band. Import a Speaking Laboratory band to complete a combined estimate. No live API request or microphone was tested here because no API key was available and the execution environment cannot access your microphone.
 
-## Privacy and rights
-Keep this repository private. Only upload Cambridge material if you are authorized to do so; do not redistribute it. This independent study tool is not affiliated with Cambridge, IELTS, IDP or the British Council. Store API credentials in local or hosting-provider environment variables, never in Git.
+## Tests and known limitations
+Validated catalog paths and PDF page counts, 960 built-in answer entries, JavaScript and Python syntax, library count, incomplete-source exclusion, marking (including unordered pairs and duplicate handling) and band mapping. Browser-based end-to-end testing was blocked by the execution environment's administrator policy, so launch locally and confirm the PDF viewer, playback, timer and microphone permissions. This is a working-code first release, not certified commercial software. The previous ISC CC GitHub project was not accessible through the connected repository listing, so this is a new implementation. The private GitHub repository is https://github.com/MRG-Hazmatz/IELTS_Exam_Simulator. The README and deployment instructions were initially committed through the connected GitHub app. To transfer the full package from Windows, run `upload_to_github.bat` after extracting it; Git for Windows and GitHub CLI are required. The uploader checks that the target is private and does not copy real environment files. The live website is not yet deployed.
+
+References:
+- Official IDP familiarisation: https://ielts.idp.com/about/ielts-familiarisation-tests
+- IDP computer Listening rules: https://ieltsidpindia.com/ielts/ielts-on-computer/listening-preparation
+- Browser speech support: https://developer.mozilla.org/en-US/docs/Web/API/Web_Speech_API
+- OpenAI transcription: https://developers.openai.com/api/docs/guides/speech-to-text

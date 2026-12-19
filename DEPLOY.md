@@ -1,10 +1,11 @@
-# Deployment
+# Private browser-accessible IELTS Examination Hall
 
-1. Transfer the extracted cloud package into this private repository, including the required `papers/` folder only if authorized to upload the material. Never upload `.env` or real credentials.
-2. For local use, run `start.bat` on Windows or `python3 server.py` on macOS/Linux.
-3. For browser access, connect the private repository to a Docker web service at https://dashboard.render.com/ or an equivalent HTTPS host. Check hosting costs before deploying.
-4. Configure server-side variables: `IELTS_PASSWORD` (unique, at least 20 characters), `IELTS_USERNAME` (optional, defaults to candidate), and optionally `OPENAI_API_KEY` (new key). The Dockerfile sets `IELTS_CLOUD=1`. Render supplies `PORT` and `RENDER_EXTERNAL_URL`; other hosts require `IELTS_PUBLIC_ORIGIN` set to the exact HTTPS origin and `PORT`. Set the health check to `/healthz`.
-5. Verify the HTTPS site requires authentication for application assets, papers and API endpoints. Test microphone, timers, scoring and transcription. Set the verified service URL in GitHub's About > Website.
-6. Keep the service private, export the browser-local register regularly and monitor hosting/API costs.
+Do not publish this package to a public repository or GitHub Pages. It contains personal-use Cambridge practice material extracted from your copies. Only deploy for your own authorized use; if you do not have permission to upload the material to a private host, keep the local version instead. Do not share the password or redistribute the papers.
 
-No live website exists yet. GitHub Pages alone cannot host the Python backend.
+1. Use the existing **private** GitHub repository `MRG-Hazmatz/IELTS_Exam_Simulator` with the contents of this folder at its root. On Windows, `upload_to_github.bat` performs the upload with your authenticated GitHub CLI. Do not add any `.env` files. The files inside `papers/` are required to display the private test library.
+2. At https://dashboard.render.com/ create a Web Service connected to this private repository; select Docker runtime and the main branch. Choose a plan suitable for your usage and check the cost before deploying.
+3. Set these environment variables in the hosting dashboard (not in GitHub): `IELTS_PASSWORD` (a unique password of at least 20 characters), `IELTS_USERNAME` (optional, defaults to candidate), and `OPENAI_API_KEY` (optional, a newly generated key). `IELTS_CLOUD=1` is set in the Dockerfile. Render supplies `PORT` and `RENDER_EXTERNAL_URL`. On other HTTPS hosts, set `IELTS_PUBLIC_ORIGIN` to the exact external HTTPS origin and `PORT` to the service port. Set health check path `/healthz`.
+4. Deploy, open the assigned HTTPS URL, and enter your username and password in the browser authentication prompt. The app refuses startup in cloud mode without a long password and an HTTPS origin. All application assets, paper PDFs and AI endpoints require authentication; the health endpoint returns only status. Do not run this cloud configuration directly over public HTTP.
+5. On GitHub open the repository's About gear and paste the verified live service URL into Website. Add description: `Private IELTS Academic computer-based examination simulator with timed tests, progress tracking and optional AI speaking assessment.`
+
+The register is saved in browser local storage, not synchronized across devices. Use the built-in export functionality to back it up. Listening still requires matching audio supplied by the candidate. API usage and hosting may cost money. This is a single-user prototype, not a hardened multi-tenant public service. Review provider logs, rate limits and API billing controls. Browser microphone and live AI integration must be tested on the deployed HTTPS site.
